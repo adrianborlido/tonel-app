@@ -1,0 +1,151 @@
+/* support pages (EN + ES). Shared base lives in site.css. */
+
+
+/* ── Hero ── */
+.hero {
+  padding: 9rem 2rem 4rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 8vw, 4.5rem);
+  line-height: 1.05; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 1.25rem;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+
+.hero p {
+  font-size: 1.05rem; color: var(--text-sec);
+  max-width: 480px; line-height: 1.7;
+}
+
+/* ── Contact card ── */
+.contact-section {
+  max-width: 680px; margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 2.5rem;
+  display: flex; align-items: center; gap: 2rem;
+  position: relative; overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.contact-icon {
+  width: 56px; height: 56px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 24px; height: 24px; color: var(--accent); }
+
+.contact-text h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.25rem; margin-bottom: 0.35rem;
+}
+
+.contact-text p {
+  font-size: 0.875rem; color: var(--text-sec); margin-bottom: 1rem;
+}
+
+.contact-text a.email-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.875rem; font-weight: 500;
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  padding-bottom: 1px; transition: border-color 0.2s;
+}
+.contact-text a.email-link:hover { border-color: var(--accent); }
+
+/* ── Section ── */
+.section { max-width: 680px; margin: 0 auto; padding: 0 2rem 5rem; }
+
+.section-header { margin-bottom: 2rem; }
+
+.section-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 0.35rem;
+}
+
+.section-header p { font-size: 0.875rem; color: var(--text-sec); }
+
+/* ── FAQ ── */
+.faq-list { list-style: none; }
+
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-toggle {
+  width: 100%; background: none; border: none;
+  color: var(--text); cursor: pointer;
+  padding: 1.25rem 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  text-align: left; list-style: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem; font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.faq-toggle::-webkit-details-marker { display: none; }
+.faq-toggle:hover { color: var(--accent); }
+
+.faq-chevron {
+  flex-shrink: 0; width: 18px; height: 18px;
+  color: var(--text-muted);
+  transition: transform 0.25s ease, color 0.2s;
+}
+.faq-item details[open] .faq-chevron { transform: rotate(180deg); color: var(--accent); }
+
+.faq-body {
+  padding-bottom: 1.25rem;
+  font-size: 0.875rem; color: var(--text-sec);
+  line-height: 1.75; max-width: 540px;
+}
+
+.faq-body a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+}
+
+/* ── Steps ── */
+.steps { display: flex; flex-direction: column; gap: 1rem; }
+
+.step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
+
+.step-num {
+  width: 2.5rem; height: 2.5rem;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 500;
+  color: var(--accent); flex-shrink: 0;
+}
+
+.step-content h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; padding-top: 0.5rem; }
+.step-content p { font-size: 0.825rem; color: var(--text-sec); line-height: 1.6; }
+
+/* ── Divider ── */
+.divider {
+  max-width: 680px; margin: 0 auto 4rem;
+  padding: 0 2rem; border: none;
+  border-top: 1px solid var(--border);
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hero, .contact-section, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .contact-card { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+}

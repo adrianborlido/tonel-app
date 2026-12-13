@@ -4,260 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — Tonel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --border: #1f1f1f;
-      --border2: #2a2a2a;
-      --accent: #c6ff00;
-      --accent-dim: rgba(198, 255, 0, 0.08);
-      --text: #f0f0f0;
-      --text-sec: #999;
-      --text-muted: #555;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Nav ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 2rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem; color: var(--text);
-      text-decoration: none; letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links { display: flex; align-items: center; gap: 1.75rem; }
-
-    .nav-links a {
-      font-size: 0.78rem; font-weight: 400;
-      color: var(--text-muted); text-decoration: none;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.78rem !important; font-weight: 500 !important;
-      color: #000 !important; background: var(--accent);
-      border-radius: 2rem; padding: 0.45rem 1rem !important;
-      text-transform: none !important; letter-spacing: 0 !important;
-      transition: opacity 0.2s !important;
-    }
-    .nav-cta:hover { opacity: 0.85 !important; }
-
-    /* ── Hero ── */
-    .hero {
-      padding: 9rem 2rem 4rem;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .hero-label {
-      display: inline-block;
-      font-size: 0.7rem; font-weight: 500;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(198, 255, 0, 0.3);
-      padding: 0.3rem 0.75rem;
-      border-radius: 2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      line-height: 1.05; letter-spacing: -0.02em;
-      color: var(--text); margin-bottom: 1.25rem;
-    }
-    .hero h1 em { font-style: italic; color: var(--accent); }
-
-    .hero p {
-      font-size: 1.05rem; color: var(--text-sec);
-      max-width: 480px; line-height: 1.7;
-    }
-
-    /* ── Contact card ── */
-    .contact-section {
-      max-width: 680px; margin: 0 auto;
-      padding: 0 2rem 4rem;
-    }
-
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px; padding: 2.5rem;
-      display: flex; align-items: center; gap: 2rem;
-      position: relative; overflow: hidden;
-    }
-
-    .contact-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
-
-    .contact-icon {
-      width: 56px; height: 56px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(198, 255, 0, 0.2);
-      border-radius: 14px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .contact-icon svg { width: 24px; height: 24px; color: var(--accent); }
-
-    .contact-text h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem; margin-bottom: 0.35rem;
-    }
-
-    .contact-text p {
-      font-size: 0.875rem; color: var(--text-sec); margin-bottom: 1rem;
-    }
-
-    .contact-text a.email-link {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.875rem; font-weight: 500;
-      color: var(--accent); text-decoration: none;
-      border-bottom: 1px solid rgba(198, 255, 0, 0.3);
-      padding-bottom: 1px; transition: border-color 0.2s;
-    }
-    .contact-text a.email-link:hover { border-color: var(--accent); }
-
-    /* ── Section ── */
-    .section { max-width: 680px; margin: 0 auto; padding: 0 2rem 5rem; }
-
-    .section-header { margin-bottom: 2rem; }
-
-    .section-header h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 0.35rem;
-    }
-
-    .section-header p { font-size: 0.875rem; color: var(--text-sec); }
-
-    /* ── FAQ ── */
-    .faq-list { list-style: none; }
-
-    .faq-item { border-bottom: 1px solid var(--border); }
-    .faq-item:first-child { border-top: 1px solid var(--border); }
-
-    .faq-toggle {
-      width: 100%; background: none; border: none;
-      color: var(--text); cursor: pointer;
-      padding: 1.25rem 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      text-align: left;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem; font-weight: 400;
-      letter-spacing: -0.01em;
-    }
-    .faq-toggle:hover { color: var(--accent); }
-
-    .faq-chevron {
-      flex-shrink: 0; width: 18px; height: 18px;
-      color: var(--text-muted);
-      transition: transform 0.25s ease, color 0.2s;
-    }
-    .faq-item.open .faq-chevron { transform: rotate(180deg); color: var(--accent); }
-
-    .faq-body {
-      display: none; padding-bottom: 1.25rem;
-      font-size: 0.875rem; color: var(--text-sec);
-      line-height: 1.75; max-width: 540px;
-    }
-    .faq-item.open .faq-body { display: block; }
-
-    .faq-body a {
-      color: var(--accent); text-decoration: none;
-      border-bottom: 1px solid rgba(198, 255, 0, 0.3);
-    }
-
-    /* ── Steps ── */
-    .steps { display: flex; flex-direction: column; gap: 1rem; }
-
-    .step { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: start; }
-
-    .step-num {
-      width: 2.5rem; height: 2.5rem;
-      background: var(--accent-dim);
-      border: 1px solid rgba(198, 255, 0, 0.25);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.8rem; font-weight: 500;
-      color: var(--accent); flex-shrink: 0;
-    }
-
-    .step-content h4 { font-size: 0.9rem; font-weight: 500; margin-bottom: 0.2rem; padding-top: 0.5rem; }
-    .step-content p { font-size: 0.825rem; color: var(--text-sec); line-height: 1.6; }
-
-    /* ── Divider ── */
-    .divider {
-      max-width: 680px; margin: 0 auto 4rem;
-      padding: 0 2rem; border: none;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Footer ── */
-    footer { border-top: 1px solid var(--border); }
-
-    .footer-inner {
-      max-width: 680px; margin: 0 auto; padding: 2rem;
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    }
-
-    .footer-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1rem; color: var(--text-muted); text-decoration: none;
-    }
-    .footer-logo span { color: var(--accent); }
-
-    .footer-links { display: flex; align-items: center; gap: 1.5rem; }
-    .footer-links a {
-      font-size: 0.75rem; color: var(--text-muted);
-      text-decoration: none; transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-copy { font-size: 0.72rem; color: var(--text-muted); }
-
-    /* ── Responsive ── */
-    @media (max-width: 600px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-links { gap: 1rem; }
-      .nav-links a { font-size: 0.7rem; }
-      .hero, .contact-section, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .contact-card { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/support.css" />
   <link rel="alternate" hreflang="en" href="https://adrianborlido.github.io/tonel-app/support.html" />
   <link rel="alternate" hreflang="es" href="https://adrianborlido.github.io/tonel-app/es/support.html" />
 </head>
@@ -276,8 +26,8 @@
     </div>
   </nav>
 
+  <main>
   <section class="hero">
-    <span class="hero-label">Support</span>
     <h1>How can we <em>help?</em></h1>
     <p>Have a question or running into an issue? We're here. Reach out directly or browse the answers below.</p>
   </section>
@@ -290,7 +40,7 @@
         </svg>
       </div>
       <div class="contact-text">
-        <h3>Email Support</h3>
+        <h2>Email Support</h2>
         <p>We typically respond within 24 hours on business days.</p>
         <a href="mailto:borlidodev@gmail.com" class="email-link">
           borlidodev@gmail.com
@@ -313,28 +63,28 @@
       <div class="step">
         <div class="step-num">1</div>
         <div class="step-content">
-          <h4>Create a routine</h4>
+          <h3>Create a routine</h3>
           <p>Tap <strong>Routines</strong> and hit the + button to build a workout template with your preferred exercises and sets.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div class="step-content">
-          <h4>Start a session</h4>
+          <h3>Start a session</h3>
           <p>Tap <strong>Start</strong> on any routine — or start an empty workout. The live workout screen tracks your sets in real time.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div class="step-content">
-          <h4>Log your sets</h4>
+          <h3>Log your sets</h3>
           <p>Enter weight and reps (or time / distance) for each set. Your previous performance is shown next to each set. Tap the checkmark to complete it and the rest timer starts automatically.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-content">
-          <h4>Finish and review</h4>
+          <h3>Finish and review</h3>
           <p>Tap <strong>Finish</strong> to see your summary — duration, volume and new PRs — then <strong>Done</strong> to save it to your history.</p>
         </div>
       </div>
@@ -351,147 +101,177 @@
     <ul class="faq-list">
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Is my workout data backed up and synced?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Yes, if iCloud is on for Tonel. Your routines, workouts and records sync through your private iCloud account to your other devices — no Tonel account or sign-up needed. Without iCloud, everything stays on your iPhone and is included in your regular iCloud or computer backup.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Does Tonel work offline?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Completely. Every feature works without an internet connection. When you're back online, iCloud sync catches up on its own.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           How do personal records work?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Tonel detects PRs automatically as you complete each set. Strength PRs are ranked by estimated 1-rep max (Epley formula), so a set of 5 at 80 kg can beat a previous single at 90 kg. Timed exercises track your longest duration, distance exercises your farthest distance, and cardio your fastest pace. Warm-up sets never count.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           How do supersets work?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           When editing a routine, link two or more adjacent exercises into a superset. During the workout, Tonel moves you through the linked exercises without starting the rest timer between them, and rests only after the last one.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Where can I see the rest timer when my phone is locked?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           The rest countdown appears as a Live Activity on your Lock Screen and in the Dynamic Island. You'll also get a notification, haptic and sound when rest is over.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           How does the plate calculator work?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           During a workout, long-press a set to see the plates to load on each side of a standard bar (20 kg / 45 lb) and your estimated 1RM for that set.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Can I switch between kilograms and pounds?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Yes. Open <strong>Settings</strong> inside Tonel and change the unit. All weights are stored in kilograms internally and converted on screen, so switching at any time is safe and won't change your history.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           How do I add a custom exercise?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Go to the <strong>Exercises</strong> tab and tap <strong>+</strong>. Give your exercise a name, choose a muscle group and equipment, and select the tracking type (weight &amp; reps, time, distance or cardio). It appears in your exercise list immediately.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Can I save my workouts to Apple Health?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Yes. Turn on <strong>Save workouts and calories to Apple Health</strong> in Settings. Finished workouts are saved as strength training with an estimate of the active calories burned, so they count toward your Move ring in Fitness. The estimate uses heart rate recorded during the workout when there is enough of it (for example from a chest strap or another workout app), otherwise the pace of the cardio you logged plus the workout's length and your training volume, adjusted to your body with your latest body weight (70 kg if there is none), height, age and sex from Apple Health — the only Health data Tonel reads. With an Apple Watch, calories come from the watch's heart-rate measurement instead.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Can I start a workout with Siri or a widget?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Yes. Say “Start Tonel workout” or “Start Push Day in Tonel” (using any routine's name), or use it in Shortcuts. You can also add the <strong>Quick Start</strong> widget to your Home Screen to start your next routine and see your streak.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Can I export my data?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Yes. Go to <strong>Settings → Export data</strong> to export your full workout history as a CSV file.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           I accidentally deleted a workout. Can I recover it?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Tonel shows a 5-second undo banner after deletion — tap <strong>Undo</strong> before it disappears to restore the session. Once the banner is gone, the deletion is permanent and also syncs to your other devices.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           Does Tonel cost anything?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Tonel is a one-time purchase. There is no subscription, no ads and no in-app paywall — every feature is included.
         </div>
+        </details>
       </li>
 
       <li class="faq-item">
-        <button class="faq-toggle" aria-expanded="false">
+        <details name="faq">
+        <summary class="faq-toggle">
           What devices does Tonel support?
           <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
-        </button>
+        </summary>
         <div class="faq-body">
           Tonel requires iOS 26 or later on iPhone, and is built for iPhone Duo with side-by-side views on the big screen. It is not currently available on iPad or Apple Watch.
         </div>
+        </details>
       </li>
 
     </ul>
   </section>
+
+  </main>
 
   <footer>
     <div class="footer-inner">
@@ -504,22 +284,6 @@
     </div>
   </footer>
 
-  <script>
-    document.querySelectorAll('.faq-toggle').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.faq-item');
-        const isOpen = item.classList.contains('open');
-        document.querySelectorAll('.faq-item.open').forEach(el => {
-          el.classList.remove('open');
-          el.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
-        });
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-  </script>
 
 </body>
 </html>
