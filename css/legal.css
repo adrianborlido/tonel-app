@@ -1,0 +1,69 @@
+/* legal pages (EN + ES). Shared base lives in site.css. */
+
+body { font-size: 16px; line-height: 1.75; }
+
+
+/* ── Content ── */
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 8rem 2rem 6rem;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.4rem, 5vw, 3.25rem);
+  line-height: 1.1; letter-spacing: -0.025em;
+  color: var(--text); margin-bottom: 0.75rem;
+}
+
+.meta {
+  font-size: 0.8rem; color: var(--text-muted);
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem; color: var(--text);
+  margin: 3rem 0 0.75rem; letter-spacing: -0.01em;
+}
+
+p { color: var(--text-sec); margin-bottom: 1rem; }
+
+ul { list-style: none; margin-bottom: 1rem; }
+
+ul li {
+  color: var(--text-sec);
+  padding: 0.35rem 0 0.35rem 1.25rem;
+  position: relative;
+}
+ul li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--accent); opacity: 0.6;
+}
+
+a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--accent-line);
+  transition: border-color 0.2s;
+}
+a:hover { border-color: var(--accent); }
+
+.callout {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-line);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 2rem 0;
+}
+.callout strong { color: var(--text); font-weight: 500; }
+.callout p { margin: 0; font-size: 0.95rem; }
+
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  main { padding: 7rem 1.25rem 4rem; }
+}

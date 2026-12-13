@@ -9,391 +9,10 @@
   <meta property="og:description" content="Plan your routines, log every set in seconds and watch your PRs climb. Rest timer on your Lock Screen, supersets, plate calculator and iCloud sync. One-time purchase, no account." />
   <meta property="og:image" content="https://adrianborlido.github.io/tonel-app/images/header.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --border: #1f1f1f;
-      --border2: #2a2a2a;
-      --accent: #c6ff00;
-      --accent-dim: rgba(198, 255, 0, 0.08);
-      --text: #f0f0f0;
-      --text-sec: #999;
-      --text-muted: #555;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1.1rem 2rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    .nav-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.25rem; color: var(--text);
-      text-decoration: none; letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links { display: flex; align-items: center; gap: 2rem; }
-
-    .nav-links a {
-      font-size: 0.78rem; font-weight: 400;
-      color: var(--text-muted); text-decoration: none;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.78rem !important; font-weight: 500 !important;
-      color: #000 !important; background: var(--accent);
-      border-radius: 2rem; padding: 0.45rem 1rem !important;
-      text-transform: none !important; letter-spacing: 0 !important;
-      transition: opacity 0.2s !important;
-    }
-    .nav-cta:hover { opacity: 0.85 !important; }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100svh;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center;
-      padding: 8rem 2rem 5rem;
-      position: relative;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 800px; height: 500px;
-      background: radial-gradient(ellipse at center top, rgba(198,255,0,0.07) 0%, transparent 65%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      font-size: 0.72rem; font-weight: 500;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(198,255,0,0.25);
-      background: var(--accent-dim);
-      border-radius: 2rem; padding: 0.3rem 0.8rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.65); }
-    }
-
-    .hero h1 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3.2rem, 8vw, 6rem);
-      line-height: 1.02; letter-spacing: -0.03em;
-      color: var(--text); margin-bottom: 1.5rem;
-      max-width: 760px;
-    }
-    .hero h1 em { font-style: italic; color: var(--accent); }
-
-    .hero-sub {
-      font-size: 1.1rem; color: var(--text-sec);
-      line-height: 1.7; max-width: 460px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .btn-appstore {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem; font-weight: 500;
-      color: #000; background: var(--accent);
-      border-radius: 3rem; padding: 0.9rem 2rem;
-      text-decoration: none;
-      transition: opacity 0.2s, transform 0.15s;
-      margin-bottom: 3.5rem;
-    }
-    .btn-appstore:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    .hero-stats { display: flex; align-items: center; gap: 2.5rem; justify-content: center; }
-
-    .hero-stat-num {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.75rem; letter-spacing: -0.03em;
-      color: var(--text); line-height: 1;
-    }
-    .hero-stat-label {
-      font-size: 0.72rem; color: var(--text-muted);
-      letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.2rem;
-    }
-    .hero-stat-sep { width: 1px; height: 2.5rem; background: var(--border2); }
-
-    /* ── SCREENSHOT STRIP ── */
-    .strip-section { padding: 5rem 0 6rem; position: relative; overflow: hidden; }
-
-    .strip-label {
-      text-align: center; font-size: 0.72rem;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-muted); margin-bottom: 2.5rem;
-    }
-
-    .strip-track {
-      display: flex; gap: 1.25rem;
-      overflow-x: auto; scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding: 1rem 3rem 2rem;
-      cursor: grab;
-    }
-    .strip-track::-webkit-scrollbar { display: none; }
-    .strip-track:active { cursor: grabbing; }
-
-    .strip-track img {
-      flex-shrink: 0; width: 220px;
-      border-radius: 24px; scroll-snap-align: start;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.3);
-      transition: transform 0.3s ease;
-      pointer-events: none;
-    }
-    .strip-track img:hover { transform: translateY(-6px) scale(1.02); }
-
-    .strip-section::before, .strip-section::after {
-      content: ''; position: absolute; top: 0; bottom: 0; width: 80px;
-      pointer-events: none; z-index: 1;
-    }
-    .strip-section::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
-    .strip-section::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
-
-    /* ── FEATURES ── */
-    .features { max-width: 1160px; margin: 0 auto; padding: 0 2rem 2rem; }
-
-    .feature {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center;
-      padding: 5rem 0; border-top: 1px solid var(--border);
-    }
-
-    .feature-img { display: flex; align-items: center; justify-content: center; }
-
-    .feature-img img {
-      width: 100%; max-width: 300px; border-radius: 28px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.3);
-    }
-
-    .feature-reverse .feature-img { order: 2; }
-    .feature-reverse .feature-text { order: 1; }
-
-    .feature-eyebrow {
-      display: inline-block; font-size: 0.7rem; font-weight: 500;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1rem;
-    }
-
-    .feature-text h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 3.5vw, 2.75rem);
-      letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 1rem;
-    }
-    .feature-text h2 em { font-style: italic; color: var(--accent); }
-
-    .feature-text p {
-      font-size: 0.95rem; color: var(--text-sec);
-      line-height: 1.75; margin-bottom: 1.75rem; max-width: 420px;
-    }
-
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-    .check-list li {
-      display: flex; align-items: center; gap: 0.65rem;
-      font-size: 0.875rem; color: var(--text-sec);
-    }
-    .check-dot {
-      flex-shrink: 0; width: 5px; height: 5px;
-      border-radius: 50%; background: var(--accent); opacity: 0.7;
-    }
-
-    /* ── PRICING ── */
-    .pricing-section { border-top: 1px solid var(--border); padding: 6rem 2rem; }
-
-    .pricing-inner {
-      max-width: 1160px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 5rem; align-items: center;
-    }
-
-    .pricing-img-wrap { display: flex; align-items: center; justify-content: center; }
-
-    .pricing-img-wrap img {
-      width: 100%; max-width: 300px; border-radius: 28px;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.3);
-    }
-
-    .pricing-text { max-width: 460px; }
-
-    .pricing-text h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1rem;
-    }
-
-    .pricing-text p {
-      font-size: 1rem; color: var(--text-sec);
-      line-height: 1.75; margin-bottom: 2rem;
-    }
-
-    .pricing-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
-    .pill {
-      font-size: 0.78rem; font-weight: 400;
-      color: var(--text-sec); border: 1px solid var(--border2);
-      border-radius: 2rem; padding: 0.3rem 0.85rem;
-      background: var(--surface);
-    }
-
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.9rem; font-weight: 500;
-      color: #000; background: var(--accent);
-      border: none; border-radius: 3rem;
-      padding: 0.85rem 1.75rem; text-decoration: none;
-      cursor: pointer; transition: opacity 0.2s, transform 0.15s;
-    }
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    /* ── CTA ── */
-    .cta-section { padding: 6rem 2rem 8rem; }
-
-    .cta-inner {
-      max-width: 680px; margin: 0 auto;
-      text-align: center; border: 1px solid var(--border2);
-      border-radius: 24px; padding: 5rem 2rem;
-      background: var(--surface); position: relative; overflow: hidden;
-    }
-
-    .cta-inner::before {
-      content: '';
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 500px; height: 300px;
-      background: radial-gradient(ellipse, rgba(198,255,0,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .cta-inner h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 5vw, 3rem);
-      letter-spacing: -0.03em; line-height: 1.1;
-      margin-bottom: 1rem; position: relative;
-    }
-    .cta-inner h2 em { font-style: italic; color: var(--accent); }
-
-    .cta-inner > p {
-      font-size: 1rem; color: var(--text-sec);
-      margin-bottom: 2.5rem; position: relative;
-    }
-
-    .cta-note { margin-top: 1.25rem; font-size: 0.75rem; color: var(--text-muted); }
-
-
-    /* ── IPHONE DUO ── */
-    .duo-section, .all-section { border-top: 1px solid var(--border); padding: 6rem 2rem; }
-    .duo-inner, .all-inner { max-width: 1160px; margin: 0 auto; text-align: center; }
-    .duo-inner h2, .all-inner h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem;
-    }
-    .duo-inner h2 em, .all-inner h2 em { font-style: italic; color: var(--accent); }
-    .duo-sub { font-size: 1rem; color: var(--text-sec); margin-bottom: 3rem; }
-    .duo-hero, .duo-grid img {
-      width: 100%; border-radius: 20px; display: block;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .duo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
-
-    /* ── EVERYTHING ── */
-    .all-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: left; }
-    .all-card {
-      background: var(--surface); border: 1px solid var(--border2);
-      border-radius: 16px; padding: 1.4rem;
-    }
-    .all-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
-    .all-card p { font-size: 0.85rem; color: var(--text-sec); }
-
-    /* ── FOOTER ── */
-    footer { border-top: 1px solid var(--border); }
-
-    .footer-inner {
-      max-width: 1160px; margin: 0 auto; padding: 2rem;
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-    }
-
-    .footer-logo {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1rem; color: var(--text-muted); text-decoration: none;
-    }
-    .footer-logo span { color: var(--accent); }
-
-    .footer-links { display: flex; align-items: center; gap: 1.5rem; }
-    .footer-links a {
-      font-size: 0.75rem; color: var(--text-muted);
-      text-decoration: none; transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--text); }
-
-    .footer-copy { font-size: 0.72rem; color: var(--text-muted); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 860px) {
-      .feature, .pricing-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .feature-reverse .feature-img, .feature-reverse .feature-text { order: unset; }
-      .feature-img img, .pricing-img-wrap img { max-width: 260px; margin: 0 auto; }
-      .pricing-text { max-width: 100%; }
-      .all-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 1rem 1.25rem; }
-      .nav-links a:not(.nav-cta):not([lang]) { display: none; }
-      .hero { padding-top: 6rem; }
-      .hero-stats { gap: 1.5rem; }
-      .strip-track img { width: 175px; }
-      .feature { padding: 3.5rem 0; }
-      .duo-grid { grid-template-columns: 1fr; }
-      .duo-section, .all-section { padding: 4rem 1.25rem; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/dm-serif-display-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/marketing.css" />
   <link rel="alternate" hreflang="en" href="https://adrianborlido.github.io/tonel-app/marketing.html" />
   <link rel="alternate" hreflang="es" href="https://adrianborlido.github.io/tonel-app/es/marketing.html" />
 </head>
@@ -414,44 +33,30 @@
     </div>
   </nav>
 
+  <main>
+
   <!-- HERO -->
   <section class="hero">
-    <span class="hero-badge">For iPhone &amp; iPhone Duo</span>
     <h1>Strength training, logged <em>set by set.</em></h1>
     <p class="hero-sub">Plan your routines, log every set in seconds and watch your PRs climb. Pay once, no account, no ads.</p>
     <a href="https://apps.apple.com/uy/app/tonel/id6768461331" class="btn-appstore">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
       Download on the App Store
     </a>
-    <div class="hero-stats">
-      <div>
-        <div class="hero-stat-num">130</div>
-        <div class="hero-stat-label">Exercises</div>
-      </div>
-      <div class="hero-stat-sep"></div>
-      <div>
-        <div class="hero-stat-num">0</div>
-        <div class="hero-stat-label">Accounts needed</div>
-      </div>
-      <div class="hero-stat-sep"></div>
-      <div>
-        <div class="hero-stat-num">1</div>
-        <div class="hero-stat-label">One-time purchase</div>
-      </div>
-    </div>
+    <p class="hero-platform">For iPhone &amp; iPhone Duo</p>
   </section>
 
   <!-- SCREENSHOT STRIP -->
   <section class="strip-section">
     <p class="strip-label">See the app</p>
-    <div class="strip-track" id="strip">
-      <img src="images/iphone-1.png" alt="Your routines, one tap from starting" draggable="false" />
-      <img src="images/iphone-2.png" alt="The rest timer runs while you log" draggable="false" />
-      <img src="images/iphone-3.png" alt="Every new PR, called out" draggable="false" />
-      <img src="images/iphone-4.png" alt="See your training, week by week" draggable="false" />
-      <img src="images/iphone-5.png" alt="Watch each lift climb" draggable="false" />
-      <img src="images/iphone-6.png" alt="Pay once. Keep it forever." draggable="false" />
-      <img src="images/iphone-7.png" alt="Everything a lifter needs" draggable="false" />
+    <div class="strip-track" id="strip" tabindex="0" role="region" aria-label="App screenshots">
+      <img src="images/iphone-1.webp" width="720" height="1566" loading="lazy" alt="Your routines, one tap from starting" draggable="false" />
+      <img src="images/iphone-2.webp" width="720" height="1566" loading="lazy" alt="The rest timer runs while you log" draggable="false" />
+      <img src="images/iphone-3.webp" width="720" height="1566" loading="lazy" alt="Every new PR, called out" draggable="false" />
+      <img src="images/iphone-4.webp" width="720" height="1566" loading="lazy" alt="See your training, week by week" draggable="false" />
+      <img src="images/iphone-5.webp" width="720" height="1566" loading="lazy" alt="Watch each lift climb" draggable="false" />
+      <img src="images/iphone-6.webp" width="720" height="1566" loading="lazy" alt="Pay once. Keep it forever." draggable="false" />
+      <img src="images/iphone-7.webp" width="720" height="1566" loading="lazy" alt="Everything a lifter needs" draggable="false" />
     </div>
   </section>
 
@@ -460,10 +65,9 @@
 
     <div class="feature">
       <div class="feature-img">
-        <img src="images/iphone-1.png" alt="My Routines screen" loading="lazy" />
+        <img src="images/iphone-1.webp" width="720" height="1566" alt="My Routines screen" loading="lazy" />
       </div>
       <div class="feature-text">
-        <span class="feature-eyebrow">Routines</span>
         <h2>One tap from <em>starting.</em></h2>
         <p>Push, pull, legs — or any split you like. Set targets for sets, reps, weight, time or distance, then start any routine with a single tap.</p>
         <ul class="check-list">
@@ -477,10 +81,9 @@
 
     <div class="feature feature-reverse">
       <div class="feature-img">
-        <img src="images/iphone-2.png" alt="Live workout with rest timer" loading="lazy" />
+        <img src="images/iphone-2.webp" width="720" height="1566" alt="Live workout with rest timer" loading="lazy" />
       </div>
       <div class="feature-text">
-        <span class="feature-eyebrow">Live workout</span>
         <h2>The rest timer runs <em>while you log.</em></h2>
         <p>Your previous weights fill in, so you always know what to beat. Complete a set and the countdown starts on its own — add or skip time with a tap.</p>
         <ul class="check-list">
@@ -494,10 +97,9 @@
 
     <div class="feature">
       <div class="feature-img">
-        <img src="images/iphone-3.png" alt="Workout summary with new personal records" loading="lazy" />
+        <img src="images/iphone-3.webp" width="720" height="1566" alt="Workout summary with new personal records" loading="lazy" />
       </div>
       <div class="feature-text">
-        <span class="feature-eyebrow">Personal records</span>
         <h2>Every new PR, <em>called out.</em></h2>
         <p>Finish a session to see duration, volume and exactly what you beat. Strength PRs are ranked by estimated 1-rep max, so a smart set of 5 can beat a heavy single.</p>
         <ul class="check-list">
@@ -511,10 +113,9 @@
 
     <div class="feature feature-reverse">
       <div class="feature-img">
-        <img src="images/iphone-4.png" alt="History with streaks and weekly sets per muscle group" loading="lazy" />
+        <img src="images/iphone-4.webp" width="720" height="1566" alt="History with streaks and weekly sets per muscle group" loading="lazy" />
       </div>
       <div class="feature-text">
-        <span class="feature-eyebrow">History</span>
         <h2>Your training, <em>week by week.</em></h2>
         <p>Streaks, sessions and sets per muscle group at a glance. Every set from every workout you've finished, one tap away.</p>
         <ul class="check-list">
@@ -528,10 +129,9 @@
 
     <div class="feature">
       <div class="feature-img">
-        <img src="images/iphone-5.png" alt="Exercise progression chart" loading="lazy" />
+        <img src="images/iphone-5.webp" width="720" height="1566" alt="Exercise progression chart" loading="lazy" />
       </div>
       <div class="feature-text">
-        <span class="feature-eyebrow">Progress</span>
         <h2>Watch each lift <em>climb.</em></h2>
         <p>Top weight, estimated 1RM, volume and reps over time, for every exercise you train.</p>
         <ul class="check-list">
@@ -548,15 +148,14 @@
   <!-- IPHONE DUO -->
   <section class="duo-section" id="duo">
     <div class="duo-inner">
-      <span class="feature-eyebrow">iPhone Duo</span>
       <h2>Made for <em>iPhone Duo.</em></h2>
       <p class="duo-sub">Unfold for room to plan. Fold it and keep training.</p>
-      <img class="duo-hero" src="images/duo-1.png" alt="Tonel on iPhone Duo, unfolded and folded" loading="lazy" />
+      <img class="duo-hero" src="images/duo-1.webp" width="1600" height="1126" alt="Tonel on iPhone Duo, unfolded and folded" loading="lazy" />
       <div class="duo-grid">
-        <img src="images/duo-2.png" alt="Log your workout on the big screen" loading="lazy" />
-        <img src="images/duo-3.png" alt="History and details, side by side" loading="lazy" />
-        <img src="images/duo-4.png" alt="Progress charts with room to breathe" loading="lazy" />
-        <img src="images/duo-5.png" alt="Works folded, too" loading="lazy" />
+        <img src="images/duo-2.webp" width="1600" height="1126" alt="Log your workout on the big screen" loading="lazy" />
+        <img src="images/duo-3.webp" width="1600" height="1126" alt="History and details, side by side" loading="lazy" />
+        <img src="images/duo-4.webp" width="1600" height="1126" alt="Progress charts with room to breathe" loading="lazy" />
+        <img src="images/duo-5.webp" width="1600" height="1126" alt="Works folded, too" loading="lazy" />
       </div>
     </div>
   </section>
@@ -583,10 +182,9 @@
   <section class="pricing-section">
     <div class="pricing-inner">
       <div class="pricing-img-wrap">
-        <img src="images/iphone-6.png" alt="Pay once. Keep it forever." loading="lazy" />
+        <img src="images/iphone-6.webp" width="720" height="1566" alt="Pay once. Keep it forever." loading="lazy" />
       </div>
       <div class="pricing-text">
-        <span class="feature-eyebrow">Pricing</span>
         <h2>Pay once. Keep it forever.</h2>
         <p>No subscription, no ads, no account. Every feature is included — nothing renews, nothing expires.</p>
         <div class="pricing-pills">
@@ -610,13 +208,15 @@
     <div class="cta-inner">
       <h2>Ready to start <em>training?</em></h2>
       <p>Download Tonel, open it, and log your first set in under a minute.</p>
-      <a href="https://apps.apple.com/uy/app/tonel/id6768461331" class="btn-primary" style="font-size:1rem; padding:1rem 2rem;">
+      <a href="https://apps.apple.com/uy/app/tonel/id6768461331" class="btn-primary btn-lg">
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on the App Store
       </a>
       <p class="cta-note">One-time purchase · iPhone &amp; iPhone Duo · iOS 26+ · English &amp; Spanish</p>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
